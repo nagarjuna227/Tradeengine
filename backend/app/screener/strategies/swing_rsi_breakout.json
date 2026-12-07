@@ -1,0 +1,45 @@
+{
+  "name": "swing_rsi_breakout",
+  "title": "Uptrend + RSI(14) crosses above 60 on 1.5x volume",
+  "author": "",
+  "description": "Daily chart. Trend up (close above EMA 50, EMA 50 above EMA 200), RSI(14) crosses above 60 on volume at least 1.5x its 20-day average. Buy-stop above the signal high; stop at the 5-day low or 1 ATR; exit on a close below the 20 EMA, breakeven at +1R, 40-day time stop.",
+  "universe": "nifty500",
+  "timeframe": "1d",
+  "capital": {
+    "capital": 100000,
+    "risk_per_trade_pct": 2.0,
+    "max_positions": 5,
+    "max_open_risk_pct": 10.0,
+    "max_position_pct": 25.0,
+    "max_per_sector": 2,
+    "product": "delivery",
+    "broker": "zerodha"
+  },
+  "filters": {
+    "preset": "custom",
+    "regime": true,
+    "regime_risk": {
+      "bullish": 1.0,
+      "neutral": 0.0,
+      "bearish": 0.0
+    }
+  },
+  "stop": "min(lowest(5), entry - atr(14)) - 0.05",
+  "target": null,
+  "entry": {
+    "when": [
+      "close > ema(50) > ema(200)",
+      "rsi(14) crosses above 60",
+      "volume >= 1.5 * avg_volume(20)"
+    ],
+    "order": "buy_stop",
+    "price": "high + 0.05",
+    "valid_bars": 2,
+    "score": "rs_rank"
+  },
+  "exit": {
+    "exit_when": "close < ema(20)",
+    "breakeven_at_r": 1,
+    "time_bars": 40
+  }
+}
